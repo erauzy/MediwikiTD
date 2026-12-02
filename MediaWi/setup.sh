@@ -14,6 +14,15 @@ docker compose exec -T mediawiki php maintenance/run.php install \
   --pass 'MotDePasseAdmin123!' \
   MonWiki Admin
 
+echo "Ajout du logo..."
+docker compose cp mediawiki_config/images/Logo.png mediawiki:/var/www/html/images/Logo.png
+docker compose exec -T mediawiki bash -c 'cat >> /var/www/html/LocalSettings.php <<EOF
+
+# Logo personnalisé
+\$wgLogos = [ "1x" => "/images/Logo.png" ];
+EOF'
+
+
 echo ""
 echo "Terminé ! Onglet « Ports » > port 8080 > cliquer sur l'icône globe."
 echo "Connexion : Admin / MotDePasseAdmin123!"
